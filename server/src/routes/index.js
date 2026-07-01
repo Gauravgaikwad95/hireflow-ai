@@ -1,0 +1,21 @@
+import { Router } from 'express';
+import authRoutes from './auth.routes.js';
+import usersRoutes from './users.routes.js';
+import jobsRoutes from './jobs.routes.js';
+import applicationsRoutes from './applications.routes.js';
+import aiRoutes from './ai.routes.js';
+import analyticsRoutes from './analytics.routes.js';
+import companiesRoutes from './companies.routes.js';
+import uploadRoutes from './upload.routes.js';
+
+const router = Router();
+router.use('/auth', authRoutes);
+router.use('/users', usersRoutes);
+router.use('/jobs', jobsRoutes);
+router.use('/applications', applicationsRoutes);
+router.use('/ai', aiRoutes);
+router.use('/analytics', analyticsRoutes);
+router.use('/companies', companiesRoutes);
+router.use('/upload', uploadRoutes);
+router.get('/health', (req, res) => res.json({ status: 'ok', timestamp: new Date().toISOString() }));
+export default router;
